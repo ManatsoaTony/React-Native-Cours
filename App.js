@@ -1,23 +1,19 @@
-import { Text, View, TextInput, Button, Image } from 'react-native';
+import { useState } from 'react';
+import { View, Text, TextInput } from 'react-native';
 
 export default function App() {
+  const [nom, setNom] = useState('');
+  const [prenom, setPrenom] = useState('');
+
   return (
     <View>
-      <Text style={{ fontSize: 30, fontWeight: 'bold', marginBottom: 10, marginTop: 20, color: '#56f084' }}>Fiche étudiant</Text>
+      <Text>Nom</Text>
+      <TextInput placeholder="Entrez le nom" value={nom} onChangeText={setNom} />
 
-      <Image
-        source={{ uri: 'https://i.pravatar.cc/150' }}
-        style={{ width: 150, height: 150}}
-      />
+      <Text>Prénom</Text>
+      <TextInput placeholder="Entrez le prénom" value={prenom} onChangeText={setPrenom} />
 
-      
-      <TextInput placeholder="Entrez le nom" />
-
-      <TextInput placeholder="Entrez le prénom" />
-
-      <TextInput placeholder="Entrez la filière" />
-
-      <Button title="Envoyer" onPress={() => {}} />
+      <Text>{nom} {prenom}</Text>
     </View>
   );
 }
