@@ -2,66 +2,54 @@ import { useState } from 'react';
 import { View, Text, TextInput, Button } from 'react-native';
 
 export default function App() {
-  const nom = "Rakotobe";
-  const numeroCompte = "000123456";
-  const soldeInitial = 100000;
-
-  const [montant, setMontant] = useState('');
-  const [solde, setSolde] = useState(soldeInitial);
-  const [dernier, setDernier] = useState('Aucune opération');
-
-  const deposer = () => {
-    const m = Number(montant);
-    if (m > 0) {
-      setSolde(solde + m);
-      setDernier('Dépôt de ' + m + ' Ar');
-      setMontant('');
-    }
+  const [nom, setNom] = useState('');
+  const [math, setMath] = useState('');
+  const [prenom, setPrenom] = useState('');
+  const [react, setReact] = useState('');
+  const [devops, setDevops] = useState('');
+  const [moyenne, setMoyenne] = useState(0);
+  const [affiche, setAffiche] = useState(false);
+  const calculer = () => {
+    const total = Number(math) + Number(react) + Number(devops);
+    setMoyenne(total / 3);
   };
 
-  const retirer = () => {
-    const m = Number(montant);
-    if (m > 0 && m <= solde) {
-      setSolde(solde - m);
-      setDernier('Retrait de ' + m + ' Ar');
-      setMontant('');
-    }
-  };
 
-  const reinitialiser = () => {
-    setSolde(soldeInitial);
-    setDernier('Aucune opération');
-    setMontant('');
-  };
 
   return (
     <View>
-      {/* Vue 1 : informations du compte */}
+
       <View>
-        <Text>Information du compte</Text>
-        <Text>Nom : {nom}</Text>
-        <Text>N° de compte : {numeroCompte}</Text>
-        <Text>Solde initial : {soldeInitial} Ar</Text>
+        <Text>Informations</Text>
+        <Text>Nom :</Text>
+        <TextInput placeholder="Entrez le nom" value={nom} onChangeText={setNom} />
+        <Text>Prénom :</Text>
+        <TextInput placeholder="Entrez le prénom" value={prenom} onChangeText={setPrenom} />
       </View>
 
-      {/* Vue 2 : opérations */}
+      {/* Vue 2 : notes */}
       <View>
-        <Text>Opérations</Text>
-        <TextInput
-          placeholder="Montant"
-          value={montant}
-          onChangeText={setMontant}
-          keyboardType="numeric"
-        />
-        <Button title="Déposer" onPress={deposer} />
-        <Button title="Retirer" onPress={retirer} />
+        <Text>Notes</Text>
+        <Text>Note math :</Text>
+        <TextInput placeholder="Note math" value={math} onChangeText={setMath} keyboardType="numeric" />
+        <Text>Note react :</Text>
+        <TextInput placeholder="Note react" value={react} onChangeText={setReact} keyboardType="numeric" />
+        <Text>Note devops :</Text>
+        <TextInput placeholder="Note devops" value={devops} onChangeText={setDevops} keyboardType="numeric" />
       </View>
 
-      {/* Vue 3 : affichage */}
+      {/* Vue 3 : résultat */}
       <View>
-        <Text>Solde actuel : {solde} Ar</Text>
-        <Text>Dernière opération : {dernier}</Text>
-        <Button title="Réinitialiser" onPress={reinitialiser} />
+        <Text>Résultat</Text>
+        <Button title="Calculer" onPress={calculer} />
+        <Button title="Afficher" onPress={() => setAffiche(true)} />
+        {affiche && (
+          <View>
+            <Text>Étudiant : {nom} {prenom}</Text>
+            <Text>Moyenne : {moyenne.toFixed(2)}</Text>
+            <Text>{moyenne >= 10 ? 'Admis' : 'Non admis'}</Text>
+          </View>
+        )}
       </View>
     </View>
   );
